@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buzzing Barry's Chat</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="animated-bg font-inter">
+
+<!-- for login and sign up--> 
+<div class="fixed top-6 right-6 z-40">
+  <button id="open-auth-modal" class="bg-white p-2 rounded-full shadow-md border border-amber-200 hover:scale-105 transition-transform flex items-center justify-center w-10 h-10">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-amber-600">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+    </svg>
+  </button>
+
+
+  <div id="logged-in-profile" class="hidden flex flex-col items-end group">
+    <div class="bg-amber-500 w-10 h-10 rounded-full shadow-md flex items-center justify-center text-white text-sm font-bold cursor-pointer border-2 border-white">
+      <span id="user-initial">B</span>
+    </div>
+    <div class="hidden group-hover:block bg-white mt-2 p-2 rounded-lg shadow-xl border border-amber-100 min-w-[110px]">
+      <p id="display-username" class="text-[11px] font-bold text-gray-700 px-2 py-1 truncate"></p>
+      <hr class="my-1 border-amber-50">
+      <button id="logout-btn" class="text-[11px] text-red-500 w-full text-left px-2 py-1 hover:bg-red-50 rounded transition-colors">Logout</button>
+    </div>
+  </div>
+</div>
+
+<div id="auth-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+  <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm border-t-4 border-amber-500 relative">
+    <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-xl">&times;</button>
+    
+    <div id="login-view">
+      <h2 class="text-2xl font-bold text-amber-600 mb-6 text-center">Welcome Back 🐝</h2>
+      <div class="space-y-4">
+        <input type="text" id="login-user" placeholder="Username" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none">
+        <input type="password" id="login-pass" placeholder="Password" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none">
+        <button id="login-exec" class="w-full bg-amber-500 text-white py-3 rounded-xl font-bold hover:bg-amber-600 transition shadow-lg">Login</button>
+        <p class="text-center text-sm text-gray-500 mt-4">
+          New to the hive? <button id="go-to-signup" class="text-amber-600 font-bold hover:underline">Create account</button>
+        </p>
+      </div>
+    </div>
+
+    <div id="signup-view" class="hidden">
+      <h2 class="text-2xl font-bold text-amber-600 mb-6 text-center">Join the Hive 🍯</h2>
+      <div class="space-y-4">
+        <input type="text" id="signup-user" placeholder="Choose Username" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none">
+        <input type="password" id="signup-pass" placeholder="Create Password" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none">
+        <button id="signup-exec" class="w-full bg-amber-600 text-white py-3 rounded-xl font-bold hover:bg-amber-700 transition shadow-lg">Sign Up</button>
+        <p class="text-center text-sm text-gray-500 mt-4">
+          Already a member? <button id="go-to-login" class="text-amber-600 font-bold hover:underline">Log in</button>
+        </p>
+      </div>
+    </div>
+
+    <p id="auth-error" class="text-red-500 text-xs mt-4 text-center hidden"></p>
+  </div>
+</div>
+<!--login and sign up ending-->>
+
+
+<div id="auth-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+  <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm border-t-4 border-amber-500">
+    <h2 class="text-2xl font-bold text-amber-600 mb-6 text-center">Join the Hive 🐝</h2>
+    <div class="space-y-4">
+      <input type="text" id="auth-user" placeholder="Username" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none">
+      <input type="password" id="auth-pass" placeholder="Password" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-amber-500 outline-none">
+      <button id="login-exec" class="w-full bg-amber-500 text-white py-3 rounded-xl font-bold hover:bg-amber-600 transition shadow-lg">Login</button>
+      <button id="signup-exec" class="w-full text-amber-600 text-sm font-semibold hover:underline mt-2">Create an account</button>
+      <button id="close-modal" class="w-full text-gray-400 text-xs mt-4">Maybe later</button>
+    </div>
+    <p id="auth-error" class="text-red-500 text-xs mt-4 text-center hidden"></p>
+  </div>
+</div>
+
+
+  <div class="flex min-h-screen">
+    <aside id="sidebar" class="w-64 bg-amber-100 border-r border-amber-200 flex flex-col transition-all duration-300 overflow-hidden shrink-0">
+      <div class="p-4 pt-20 border-b border-amber-300">
+        <button class="relative z-10 w-full bg-amber-500 text-white py-2 px-4 rounded-lg font-semibold hover:bg-amber-600 transition">
+        + New Chat
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4">
+  <h2 class="text-sm text-gray-600 font-semibold mb-2">Bee Tools</h2>
+  <ul class="space-y-2 text-gray-700 text-sm">
+    
+    <li id="weather-link" class="hover:text-amber-600 cursor-pointer font-medium">
+      ☀️ Weather Check
+    </li>
+    
+    <li id="garden-lab-trigger" class="hover:text-amber-600 cursor-pointer">
+      🌱 Barry's Garden Lab
+    </li>
+    
+    
+  </ul>
+</div>
+      <div class="p-4 border-t border-amber-300 text-center text-gray-600 text-sm">
+        <p>🐝 Buzzing Barry</p>
+        <p class="text-xs text-gray-500">&copy; Bee Helper</p>
+      </div>
+    </aside>
+
+    <main id="main-content" class="flex-1 flex flex-col p-4 items-center justify-center relative transition-all duration-300">
+      <button id="toggle-sidebar" class="fixed top-6 left-6 z-40 bg-white p-2 rounded-lg shadow-md border border-amber-200 text-amber-600">☰</button>
+      <div class="bg-white shadow-xl rounded-xl w-full max-w-4xl flex flex-col p-6 chat-container">
+        <header class="text-center pb-4 border-b border-amber-200">
+          <h1 class="text-3xl font-extrabold text-amber-600 flex items-center justify-center">
+            <svg class="w-8 h-8 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 2a1 1 0 011 1v1.172l1.342.335A3.003 3.003 0 0115 7.42V10a1 1 0 11-2 0V7.42a1.001 1.001 0 00-.658-.934L11 6.172V5a1 1 0 01-1-1zm-1 2.828V5a1 1 0 112 0v.172l1.342.335A3.003 3.003 0 0115 7.42V10a1 1 0 11-2 0V7.42c0-1.258.744-2.363 1.842-2.828L8 4.172V3a1 1 0 011-1zM5 12a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H6z"></path>
+            </svg>
+            Buzzing Barry
+          </h1>
+          <p class="text-gray-500 text-sm">Ask questions or upload a picture for bee, plant, or weather analysis</p>
+        </header>
+
+        <div id="fact-card" class="mt-4 mb-2 p-4 bg-amber-100 border-l-4 border-amber-500 rounded-r-lg shadow-sm hidden">
+          <h3 class="font-bold text-amber-800 text-sm flex items-center">
+            <span class="mr-2">🐝</span> Barry's Bee Fact: <span id="bee-name" class="ml-1 text-amber-600"></span>
+          </h3>
+          <p id="bee-superpower" class="text-xs text-gray-700 mt-1 italic"></p>
+          <p id="bee-help" class="text-xs text-gray-600 mt-2 font-semibold"></p>
+        </div>
+
+        <div id="chat-messages" class="chat-messages p-4 flex-grow overflow-y-auto"></div>
+
+        <div id="loading" class="text-center text-amber-500 mb-4 hidden">
+          <div class="flex items-center justify-center">
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-amber-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.37 0 0 5.37 0 12h4z"></path>
+            </svg>
+            Barry’s bees are buzzing...
+          </div>
+        </div>
+
+        <form id="chat-form" class="flex flex-col p-2 bg-gray-100 rounded-xl shadow-inner">
+          <div class="flex items-center">
+            <input type="text" id="user-input" placeholder="e.g., What flower is this?" class="flex-grow p-3 bg-transparent border-none focus:outline-none" required>
+            
+            <label for="image-upload" class="bg-amber-400 text-white p-3 rounded-full w-10 h-10 flex items-center justify-center cursor-pointer hover:bg-amber-500 transition ml-2 shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l1.528 2.037a1.5 1.5 0 001.171.55H17.05a1.5 1.5 0 001.171-.55l1.528-2.037a1.5 1.5 0 00-.57-1.921l-4.528-3.623a1.5 1.5 0 00-1.802 0l-4.528 3.623a1.5 1.5 0 00-.57 1.921z" />
+              </svg>
+              <input type="file" id="image-upload" accept="image/*" class="hidden">
+            </label>
+
+            <button type="submit" id="send-button" class="bg-amber-500 text-white p-3 rounded-full w-24 hover:bg-amber-600 transition shadow-lg ml-2">
+              Send
+            </button>
+          </div>
+          <div id="file-name" class="text-xs text-gray-500 pt-1 pl-3 hidden"></div>
+        </form>
+      </div>
+    </main>
+  </div>
+<!-- Settings Button -->
+<button id="settings-trigger" title="Settings">
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:20px;height:20px;">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.43l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/>
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+  </svg>
+</button>
+
+<!-- Settings Panel -->
+<div id="settings-overlay">
+  <div id="settings-panel">
+    <div class="settings-tab-bar">
+      <button class="settings-tab active" data-tab="appearance">🎨 Appearance</button>
+      <button class="settings-tab" data-tab="help">❓ Help</button>
+      <button class="settings-tab" onclick="window.location.href='contact.html'">✉️ Contact</button>
+    </div>
+    <div class="settings-body settings-view active" id="tab-appearance">
+      <div class="section-label">Theme</div>
+      <div class="theme-grid">
+        <div class="theme-card selected" id="card-light" onclick="setTheme('light')">
+          <div class="theme-preview preview-light">☀️</div>
+          <div class="theme-name">Light</div>
+          <div class="theme-sub">Warm & golden</div>
+        </div>
+        <div class="theme-card" id="card-dark" onclick="setTheme('dark')">
+          <div class="theme-preview preview-dark">🌙</div>
+          <div class="theme-name">Dark</div>
+          <div class="theme-sub">Easy on the eyes</div>
+        </div>
+      </div>
+    </div>
+    
+
+  
+
+    <div class="settings-body settings-view" id="tab-help">
+      <div class="section-label">Getting Started</div>
+      <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-color);">
+        <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">💬</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--text-primary);">Ask Barry Anything</div><div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Type your question and press Send. Barry knows bees, plants, and farming.</div></div>
+      </div>
+      <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-color);">
+        <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">📷</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--text-primary);">Upload a Photo</div><div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Tap the image icon to upload a photo for plant or bee identification.</div></div>
+      </div>
+      <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-color);">
+        <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">☀️</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--text-primary);">Weather Check</div><div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Use Weather Check in the sidebar to see how conditions affect bees.</div></div>
+      </div>
+      <div style="display:flex;gap:10px;padding:10px 0;">
+        <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🌱</div>
+        <div><div style="font-size:13px;font-weight:700;color:var(--text-primary);">Barry's Garden Lab</div><div style="font-size:12px;color:var(--text-secondary);line-height:1.5;">Describe or photo a plant and Barry identifies it and its value.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('bb-theme', theme);
+    document.getElementById('card-light').classList.toggle('selected', theme === 'light');
+    document.getElementById('card-dark').classList.toggle('selected', theme === 'dark');
+  }
+  setTheme(localStorage.getItem('bb-theme') || 'light');
+
+  const trigger = document.getElementById('settings-trigger');
+  const overlay = document.getElementById('settings-overlay');
+  trigger.addEventListener('click', () => {
+    trigger.classList.add('spinning');
+    setTimeout(() => trigger.classList.remove('spinning'), 400);
+    overlay.classList.toggle('visible');
+  });
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('visible');
+  });
+  document.querySelectorAll('.settings-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.settings-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.settings-view').forEach(v => v.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+  
+  <script src="script.js"></script>
+  
+</body>
+</html>

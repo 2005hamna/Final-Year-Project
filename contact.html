@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Barry 🐝</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fbbf24 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      width: 100%;
+      max-width: 480px;
+      border-top: 5px solid #f59e0b;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #9ca3af;
+      font-size: 13px;
+      text-decoration: none;
+      margin-bottom: 24px;
+      transition: color 0.2s;
+    }
+    .back-btn:hover { color: #d97706; }
+
+    .bee-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #d97706;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    input, textarea {
+      padding: 12px 16px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s;
+      color: #111827;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #f59e0b;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    .send-btn {
+      background: #f59e0b;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .send-btn:hover { background: #d97706; }
+    .send-btn:active { transform: scale(0.98); }
+    .send-btn:disabled { background: #fcd34d; cursor: not-allowed; }
+
+    .status {
+      font-size: 13px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .status.success {
+      background: #f0fdf4;
+      color: #16a34a;
+      display: block;
+    }
+
+    .status.error {
+      background: #fef2f2;
+      color: #dc2626;
+      display: block;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #f3f4f6;
+      margin: 24px 0;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .info-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <a href="/" class="back-btn">← Back to BeeGPT</a>
+
+  <span class="bee-icon">🐝</span>
+  <h1>Contact Barry</h1>
+  <p class="subtitle">Got a question, spotted a bug, or just want to say hello? Drop us a message and we'll get back to you!</p>
+
+  <div class="form-group">
+    <input type="text"  id="contact-name"    placeholder="Your name">
+    <input type="email" id="contact-email"   placeholder="Your email">
+    <input type="text"  id="contact-subject" placeholder="Subject">
+    <textarea           id="contact-message" placeholder="Your message..."></textarea>
+  </div>
+
+  <button class="send-btn" id="send-btn" onclick="submitContact()">
+    Send Message 🐝
+  </button>
+
+  <p class="status" id="contact-status"></p>
+
+  <hr class="divider">
+
+  <div class="info-row">
+    <div class="info-icon">📧</div>
+    <span>We aim to reply within 24 hours</span>
+  </div>
+  <div class="info-row">
+    <div class="info-icon">🌱</div>
+    <span>All feedback helps improve BeeGPT for everyone</span>
+  </div>
+</div>
+
+<script>
+  emailjs.init("g20MZjbrwCPrDGcV3");
+
+  async function submitContact() {
+    const name    = document.getElementById('contact-name').value.trim();
+    const email   = document.getElementById('contact-email').value.trim();
+    const subject = document.getElementById('contact-subject').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
+    const status  = document.getElementById('contact-status');
+    const btn     = document.getElementById('send-btn');
+
+    status.className = 'status';
+    status.style.display = 'none';
+
+    if (!name || !email || !subject || !message) {
+      status.textContent = 'Please fill in all fields.';
+      status.className = 'status error';
+      return;
+    }
+
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+        await emailjs.send("service_m25ni9f", "template_lpe93er", {
+        from_name:  name,
+        from_email: email,
+        subject:    subject,
+        message:    message,
+      });
+
+      status.textContent = '✅ Message sent! Barry will get back to you soon.';
+      status.className = 'status success';
+
+      document.getElementById('contact-name').value    = '';
+      document.getElementById('contact-email').value   = '';
+      document.getElementById('contact-subject').value = '';
+      document.getElementById('contact-message').value = '';
+
+    } catch (err) {
+      console.error(err);
+      status.textContent = '❌ Something went wrong. Please try again.';
+      status.className = 'status error';
+    }
+
+    btn.textContent = 'Send Message 🐝';
+    btn.disabled = false;
+  }
+</script>
+
+
+</body>
+</html>
